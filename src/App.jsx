@@ -1,27 +1,26 @@
-import FactoryGallery from "./components/FactoryGallery"
-import Footer from "./components/Footer"
-import Hero from "./components/Hero"
-import ImpactStats from "./components/ImpactStats"
-import MarketProblem from "./components/MarketProblem"
-import Navbar from "./components/Navbar"
-import OurStory from "./components/OurStory"
-import Products from "./components/Products"
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Home from "./components/Home";
+import AllProducts from "./components/AllProducts";
 
 function App() {
-
   return (
-    <div className="min-h-screen bg-white">
-     <Navbar/>
-     <Hero/>
-     <MarketProblem/>
-     <ImpactStats/>
-     <OurStory/>
-     <FactoryGallery/>
-     <Products/>
-     <Footer/>
-    </div>
-  )
+    <Router>
+      <div className="min-h-screen bg-[#fdfbf7] font-sans text-slate-800 scroll-smooth selection:bg-green-900 selection:text-white">
+        <Navbar />
+
+        {/* Everything inside Routes changes based on the URL */}
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/products" element={<AllProducts />} />
+        </Routes>
+
+        <Footer />
+      </div>
+    </Router>
+  );
 }
 
-export default App
+export default App;

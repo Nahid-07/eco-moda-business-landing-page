@@ -1,22 +1,31 @@
 import React, { useRef, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import ProductBG from "../assets/productbg.jpg";
+import { useNavigate } from "react-router-dom";
 
 const Products = () => {
+  const navigate = useNavigate();
   const carouselRef = useRef(null);
   const [isPaused, setIsPaused] = useState(false);
   const [modalIndex, setModalIndex] = useState(null);
 
-  const products = Array.from({ length: 10 }, (_, i) => ({
-    id: i + 1,
-    img: `https://placehold.co/800x1000/f8f7f2/64748b?text=Jute+Bag+${i + 1}`,
-  }));
+  // Standard Practice: Referencing the public folder directly with a leading slash
+  const products = [
+    { id: 1, img: "/assets/product1.jpeg", name: "The Eco-Tote 1" },
+    { id: 2, img: "/assets/product2.jpeg", name: "The Eco-Tote 2" },
+    { id: 3, img: "/assets/product3.jpeg", name: "The Eco-Tote 3" },
+    { id: 4, img: "/assets/product4.jpeg", name: "The Eco-Tote 4" },
+    { id: 5, img: "/assets/product5.jpeg", name: "The Eco-Tote 5" },
+    { id: 6, img: "/assets/product6.jpeg", name: "The Eco-Tote 6" },
+    { id: 7, img: "/assets/product7.jpeg", name: "The Eco-Tote 7" },
+    { id: 8, img: "/assets/product8.jpeg", name: "The Eco-Tote 8" },
+    { id: 9, img: "/assets/product9.jpeg", name: "The Eco-Tote 9" },
+    { id: 10, img: "/assets/product10.jpeg", name: "The Eco-Tote 10" },
+  ];
 
-  // Slider Logic
   const scroll = (direction) => {
     if (carouselRef.current) {
-      const scrollAmount = 340;
+      const scrollAmount = 360;
       carouselRef.current.scrollBy({
         left: direction === "left" ? -scrollAmount : scrollAmount,
         behavior: "smooth",
@@ -24,7 +33,6 @@ const Products = () => {
     }
   };
 
-  // Auto-play Logic
   useEffect(() => {
     let interval;
     if (!isPaused && modalIndex === null) {
@@ -34,15 +42,14 @@ const Products = () => {
           if (scrollLeft + clientWidth >= scrollWidth - 10) {
             carouselRef.current.scrollTo({ left: 0, behavior: "smooth" });
           } else {
-            carouselRef.current.scrollBy({ left: 340, behavior: "smooth" });
+            carouselRef.current.scrollBy({ left: 360, behavior: "smooth" });
           }
         }
-      }, 3000);
+      }, 3500);
     }
     return () => clearInterval(interval);
   }, [isPaused, modalIndex]);
 
-  // Modal Navigation
   const modalNext = (e) => {
     e?.stopPropagation();
     setModalIndex((prev) => (prev + 1) % products.length);
@@ -53,73 +60,69 @@ const Products = () => {
   };
 
   return (
-    <section
-      id="products"
-      className="relative py-24 bg-cover bg-center bg-fixed"
-      style={{ backgroundImage: `url(${ProductBG})` }}
-    >
-      <div className="absolute inset-0 bg-black/10"></div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
-        <div className="text-center mb-8">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Products
-          </h2>
-          <p className="text-lg text-gray-400">
-            Designed with passion and made to perfection.
-          </p>
-        </div>
-
-        {/* All Products Button */}
-        <div className="flex justify-center mb-16">
-          <button className="px-10 py-3 bg-green-700 text-white font-bold rounded-full uppercase tracking-widest text-sm hover:bg-green-600 transition-all shadow-lg border border-green-600">
-            All Products
+    <section id="products" className="py-32 bg-white relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        {/* Editorial Header */}
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-gray-200 pb-10 gap-6">
+          <div>
+            <h2 className="text-5xl md:text-6xl font-serif text-[#0a2e1f] mb-4">
+              The Collection
+            </h2>
+            <p className="text-lg text-slate-500 font-light">
+              Designed with passion. Crafted with purpose.
+            </p>
+          </div>
+          <button
+            onClick={() => navigate("/products")} // ADD THE ONCLICK HERE
+            className="bg-[#0a2e1f] text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-green-800 transition-all"
+          >
+            View All Products
           </button>
         </div>
 
-        {/* Carousel Container */}
+        {/* Carousel */}
         <div
           className="relative group"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
+          {/* Custom Nav Arrows */}
           <button
             onClick={() => scroll("left")}
-            className="absolute -left-5 top-1/2 -translate-y-1/2 z-20 bg-green-700/90 p-3 rounded-full text-white opacity-0 group-hover:opacity-100 transition-all hidden md:block"
+            className="absolute -left-6 top-1/2 -translate-y-1/2 z-20 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-4 rounded-full text-[#0a2e1f] opacity-0 group-hover:opacity-100 transition-all hidden md:block hover:scale-110"
           >
-            <ChevronLeft size={28} />
+            <ChevronLeft size={24} />
           </button>
           <button
             onClick={() => scroll("right")}
-            className="absolute -right-5 top-1/2 -translate-y-1/2 z-20 bg-green-700/90 p-3 rounded-full text-white opacity-0 group-hover:opacity-100 transition-all hidden md:block"
+            className="absolute -right-6 top-1/2 -translate-y-1/2 z-20 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-4 rounded-full text-[#0a2e1f] opacity-0 group-hover:opacity-100 transition-all hidden md:block hover:scale-110"
           >
-            <ChevronRight size={28} />
+            <ChevronRight size={24} />
           </button>
 
           <div
             ref={carouselRef}
-            className="flex overflow-x-auto gap-6 no-scrollbar cursor-grab active:cursor-grabbing py-4"
+            className="flex overflow-x-auto gap-8 no-scrollbar cursor-grab active:cursor-grabbing py-8"
           >
             {products.map((product, index) => (
               <div
                 key={product.id}
                 onClick={() => setModalIndex(index)}
-                className="min-w-75 md:min-w-[320px] group/card relative overflow-hidden rounded-2xl cursor-pointer"
+                className="min-w-[320px] md:min-w-85 group/card relative rounded-3xl overflow-hidden cursor-pointer bg-gray-50 border border-gray-100 shadow-sm"
               >
-                {/* Image */}
-                <div className="w-full h-100 bg-white">
+                <div className="w-full h-112.5">
+                  {/* Notice how clean the src tag is now */}
                   <img
                     src={product.img}
-                    alt="Product"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110"
+                    alt={product.name}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-105"
                   />
                 </div>
 
-                {/* OVERLAY: Slides up from bottom on hover */}
-                <div className="absolute inset-0 bg-black/60 flex items-center justify-center translate-y-full group-hover/card:translate-y-0 transition-transform duration-500 ease-out">
-                  <span className="text-white font-bold tracking-[0.3em] text-sm border-b-2 border-green-500 pb-1 uppercase">
-                    See the Product
+                {/* Eco-Luxury Hover Overlay */}
+                <div className="absolute inset-0 bg-[#0a2e1f]/40 backdrop-blur-[2px] flex flex-col items-center justify-center opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 ease-out">
+                  <span className="bg-white text-[#0a2e1f] px-8 py-3 rounded-full font-bold tracking-[0.2em] text-xs uppercase transform translate-y-4 group-hover/card:translate-y-0 transition-transform duration-500 shadow-xl">
+                    View Detail
                   </span>
                 </div>
               </div>
@@ -128,65 +131,66 @@ const Products = () => {
         </div>
       </div>
 
-      {/* LIGHTBOX MODAL */}
+      {/* LUXURY MODAL */}
       <AnimatePresence>
         {modalIndex !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-2000 bg-black/95 flex items-center justify-center p-4 md:p-10"
+            className="fixed inset-0 z-2000 bg-[#fdfbf7]/95 backdrop-blur-xl flex items-center justify-center p-4 md:p-10"
             onClick={() => setModalIndex(null)}
           >
-            {/* Close Button */}
             <button
               onClick={() => setModalIndex(null)}
-              className="absolute top-6 right-6 text-white bg-white/10 p-3 rounded-full z-2100 backdrop-blur-md border border-white/20 active:scale-90"
+              className="absolute top-8 right-8 text-[#0a2e1f] bg-white shadow-xl p-4 rounded-full z-[2100 active:scale-90 transition-transform"
             >
-              <X size={32} />
+              <X size={24} />
             </button>
 
-            {/* Nav Arrows (Desktop) */}
             <button
               onClick={modalPrev}
-              className="absolute left-8 top-1/2 -translate-y-1/2 text-white/50 hover:text-white hidden md:block z-2100"
+              className="absolute left-8 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0a2e1f] hidden md:block z-2100 transition-colors"
             >
-              <ChevronLeft size={60} />
+              <ChevronLeft size={48} />
             </button>
             <button
               onClick={modalNext}
-              className="absolute right-8 top-1/2 -translate-y-1/2 text-white/50 hover:text-white hidden md:block z-2100"
+              className="absolute right-8 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0a2e1f] hidden md:block z-2100 transition-colors"
             >
-              <ChevronRight size={60} />
+              <ChevronRight size={48} />
             </button>
 
             <motion.div
               key={modalIndex}
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
+              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              transition={{ ease: "easeOut", duration: 0.4 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full flex flex-col items-center"
+              className="relative max-w-5xl w-full flex flex-col items-center"
             >
               <img
                 src={products[modalIndex].img}
                 alt="Product Large"
-                className="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl"
+                className="max-w-full max-h-[70vh] object-contain rounded-2xl shadow-[0_20px_50px_rgb(0,0,0,0.1)] border border-gray-200"
               />
-              <h3 className="text-white text-2xl font-bold mt-6 tracking-wide">
-                Product Item #{products[modalIndex].id}
+              <h3 className="text-[#0a2e1f] text-4xl font-serif mt-8">
+                {products[modalIndex].name}
               </h3>
+              <p className="text-green-700 uppercase tracking-widest text-sm font-bold mt-4">
+                100% Organic Material
+              </p>
 
-              {/* Mobile Nav */}
-              <div className="flex gap-10 mt-6 md:hidden">
+              <div className="flex gap-10 mt-8 md:hidden">
                 <button
                   onClick={modalPrev}
-                  className="text-white bg-white/10 p-4 rounded-full"
+                  className="text-[#0a2e1f] bg-white shadow-lg p-4 rounded-full"
                 >
                   <ChevronLeft size={24} />
                 </button>
                 <button
                   onClick={modalNext}
-                  className="text-white bg-white/10 p-4 rounded-full"
+                  className="text-[#0a2e1f] bg-white shadow-lg p-4 rounded-full"
                 >
                   <ChevronRight size={24} />
                 </button>
