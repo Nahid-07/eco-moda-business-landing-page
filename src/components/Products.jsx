@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -9,7 +9,6 @@ const Products = () => {
   const [isPaused, setIsPaused] = useState(false);
   const [modalIndex, setModalIndex] = useState(null);
 
-  // Standard Practice: Referencing the public folder directly with a leading slash
   const products = [
     { id: 1, img: "/assets/product1.jpeg", name: "The Eco-Tote 1" },
     { id: 2, img: "/assets/product2.jpeg", name: "The Eco-Tote 2" },
@@ -73,7 +72,7 @@ const Products = () => {
             </p>
           </div>
           <button
-            onClick={() => navigate("/products")} // ADD THE ONCLICK HERE
+            onClick={() => navigate("/products")}
             className="bg-[#0a2e1f] text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-green-800 transition-all"
           >
             View All Products
@@ -111,7 +110,6 @@ const Products = () => {
                 className="min-w-[320px] md:min-w-85 group/card relative rounded-3xl overflow-hidden cursor-pointer bg-gray-50 border border-gray-100 shadow-sm"
               >
                 <div className="w-full h-112.5">
-                  {/* Notice how clean the src tag is now */}
                   <img
                     src={product.img}
                     alt={product.name}

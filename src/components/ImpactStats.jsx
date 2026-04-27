@@ -1,5 +1,4 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
 const ImpactStats = () => {
   const stats = [
@@ -15,20 +14,24 @@ const ImpactStats = () => {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-200 h-100 bg-green-500/10 blur-[120px] rounded-full pointer-events-none"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center max-w-4xl mx-auto mb-20"
         >
           <h2 className="text-2xl md:text-4xl font-serif leading-relaxed text-green-50">
-            For every 1kg of bag produced using our <span className="italic text-green-400 font-medium">70% Recycled Cotton</span> blend, we save up to:
+            For every 1kg of bag produced using our{" "}
+            <span className="italic text-green-400 font-medium">
+              70% Recycled Cotton
+            </span>{" "}
+            blend, we save up to:
           </h2>
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16 mb-20">
           {stats.map((stat, index) => (
-            <motion.div 
+            <motion.div
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -47,13 +50,21 @@ const ImpactStats = () => {
           ))}
         </div>
 
-        <motion.div 
-          initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.5 }}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.5 }}
           className="max-w-4xl mx-auto text-xs text-green-100/50 leading-relaxed text-center border-t border-white/10 pt-8"
         >
-          <p className="uppercase tracking-widest mb-2 text-green-100/80">Source: MADE2FLOW Environment Impact Assessment</p>
+          <p className="uppercase tracking-widest mb-2 text-green-100/80">
+            Source: MADE2FLOW Environment Impact Assessment
+          </p>
           <p>
-            *The item was compared to the equivalent yarn in the most commonly used composition produced in the same country—recycle cotton compared to conventional cotton / recycle polyester to virgin ployester in an open loop process.
+            *The item was compared to the equivalent yarn in the most commonly
+            used composition produced in the same country—recycle cotton
+            compared to conventional cotton / recycle polyester to virgin
+            ployester in an open loop process.
           </p>
         </motion.div>
       </div>

@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
@@ -81,8 +80,8 @@ const Footer = () => {
                   </p>
                 </div>
                 <h5 className="text-green-400 uppercase tracking-[0.2em] text-xs font-bold mb-6">
-                Factory Site
-              </h5>
+                  Factory Site
+                </h5>
                 <div>
                   <p className="font-serif text-xl mb-1 text-white">
                     180/C Sher-e Bangla Road

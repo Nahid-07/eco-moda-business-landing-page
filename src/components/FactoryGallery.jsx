@@ -1,11 +1,10 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 
 const FactoryGallery = () => {
   const [modalIndex, setModalIndex] = useState(null);
 
-  // We add 'span' classes to create the asymmetrical Bento Grid
   const galleryItems = [
     {
       title: "Precision Cutting",
