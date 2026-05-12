@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
+import { Link, useNavigate } from "react-router-dom";
 
 const Hero = () => {
+  const navigate = useNavigate()
   return (
     <section
       id="home"
@@ -36,12 +38,14 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <button className="bg-[#0a2e1f] text-white px-10 py-4 rounded-full font-medium hover:bg-green-800 transition-all hover:shadow-xl hover:-translate-y-1 text-center">
-              Explore Collection
-            </button>
-            <button className="bg-white text-[#0a2e1f] border border-slate-200 px-10 py-4 rounded-full font-medium hover:border-green-700 transition-all text-center">
+          
+              <button onClick={() => navigate("/products")} className="bg-[#0a2e1f] text-white px-10 py-4 rounded-full font-medium hover:bg-green-800 transition-all hover:shadow-xl hover:-translate-y-1 text-center">
+                Explore Collection
+              </button>
+           
+            {/* <button className="bg-white text-[#0a2e1f] border border-slate-200 px-10 py-4 rounded-full font-medium hover:border-green-700 transition-all text-center">
               Watch Video
-            </button>
+            </button> */}
           </div>
         </motion.div>
 
@@ -54,14 +58,14 @@ const Hero = () => {
         >
           <div className="absolute inset-0 rounded-[2.5rem] overflow-hidden shadow-2xl">
             <img
-              src="https://placehold.co/800x1200/0a2e1f/ffffff?text=Luxury+Jute+Bag"
+              src="./assets/luxury_jute_bag_typo.webp"
               alt="Premium Jute Bag"
               className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
             />
           </div>
 
           {/* Floating Stat Card */}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 1, duration: 0.8 }}
@@ -71,7 +75,7 @@ const Hero = () => {
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mt-1">
               Monthly Capacity
             </p>
-          </motion.div>
+          </motion.div> */}
         </motion.div>
       </div>
     </section>

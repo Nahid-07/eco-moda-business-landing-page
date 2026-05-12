@@ -9,63 +9,109 @@ const AllProducts = () => {
   const allProducts = [
     {
       id: 1,
-      img: "/assets/product1.jpeg",
-      name: "The Eco-Tote 1",
-      category: "Tote Bag",
+      img: "/assets/tote_bag_one.webp",
+      name: "LUNCH / COOLER BAG​",
+      details: " ",
     },
     {
       id: 2,
-      img: "/assets/product2.jpeg",
-      name: "The Eco-Tote 2",
-      category: "Handbag",
+      img: "/assets/tote_bag_two.webp",
+      name: "DUFFLE BAG",
+      details: " ",
     },
     {
       id: 3,
-      img: "/assets/product3.jpeg",
-      name: "The Eco-Tote 3",
-      category: "Tote Bag",
+      img: "/assets/tote_bag_three.webp",
+      name: "LUNCH / COOLER BAG​",
+      details: " ",
     },
     {
       id: 4,
-      img: "/assets/product4.jpeg",
-      name: "The Eco-Tote 4",
-      category: "Accessories",
+      img: "/assets/tote_bag_four.webp",
+      name: "Shopper Tote",
+      details: `Materials :100% recycled Cotton, 12oz​ Dimensions:13"L x 15"H x 2"W​
+
+​`,
     },
     {
       id: 5,
-      img: "/assets/product5.jpeg",
-      name: "The Eco-Tote 5",
-      category: "Handbag",
+      img: "/assets/tote_bag_five.webp",
+      name: "Shopper Tote",
+      details: " ",
     },
     {
       id: 6,
-      img: "/assets/product6.jpeg",
-      name: "The Eco-Tote 6",
-      category: "Tote Bag",
+      img: "/assets/tote_bag_six.webp",
+      name: "Shopper Tote",
+      details: " ",
     },
     {
       id: 7,
-      img: "/assets/product7.jpeg",
-      name: "The Eco-Tote 7",
-      category: "Accessories",
+      img: "/assets/tote_bag_seven.webp",
+      name: "Shopper Tote​",
+      details: `Materials :70% recycled cotton, 30% Recycled Polyester, 5oz​Dimensions:13"L x 15"H x 3"W​
+
+​`,
     },
     {
       id: 8,
-      img: "/assets/product8.jpeg",
-      name: "The Eco-Tote 8",
-      category: "Handbag",
+      img: "/assets/tote_bag_eight.webp",
+      name: "DRAWSTRING BAG",
+      details: " ",
     },
     {
       id: 9,
-      img: "/assets/product9.jpeg",
-      name: "The Eco-Tote 9",
-      category: "Tote Bag",
+      img: "/assets/tote_bag_nine.webp",
+      name: "LUNCH / COOLER BAG​",
+      details: " ",
     },
     {
       id: 10,
-      img: "/assets/product10.jpeg",
-      name: "The Eco-Tote 10",
-      category: "Accessories",
+      img: "/assets/tote_bag_ten.webp",
+      name: "The Eco-Tote",
+      details: `Materials :70% recycled cotton, 30% Recycled Polyester, 9 oz​ Dimensions:14.57"L x 16"H x 2.36"W`,
+    },
+    {
+      id: 11,
+      img: "/assets/tote_bag_eleven.webp",
+      name: "The Eco-Tote",
+      details: `Materials :70% recycled cotton, 30% Recycled Polyester, 9 oz​ Dimensions:13.5"L x 16"H x 2.36"W`,
+    },
+    {
+      id: 12,
+      img: "/assets/tote_bag_twelve.webp",
+      name: "The Eco-Tote",
+      details: `Materials :70% recycled cotton, 30% Recycled Polyester, 9 oz​ Dimensions:14.57"L x 16"H x 2.36"W`,
+    },
+    {
+      id: 13,
+      img: "/assets/tote_bag_thirteen.webp",
+      name: "The Eco-Tote",
+      details: `Materials :Natural Cotton Canvas 10 oz​ Dimensions:17"L x 15"H x 6"W​ Interior pocket with zipper.`,
+    },
+    {
+      id: 14,
+      img: "/assets/tote_bag_fourteen.webp",
+      name: "Eco Organic Tote",
+      details: `Materials : Cotton Fabric , 10 oz​ Dimensions:17"L x 15"H x 6"W​ Interior pocket with zipper, Double Handle​.`,
+    },
+    {
+      id: 15,
+      img: "/assets/tote_bag_sixteen.webp",
+      name: "Eco Organic Tote",
+      details: `Materials :70% recycled cotton, 30% Recycled Polyester, 9 oz​ Dimensions:16"L x 14"H x 4"W`,
+    },
+    {
+      id: 16,
+      img: "/assets/tote_bag_fifteen.webp",
+      name: "Eco Tote Bag",
+      details: `Materials :70% recycled cotton, 30% Recycled Polyester, 12 oz​ Dimensions:14"L x 16"H x 2.36"W`,
+    },
+    {
+      id: 17,
+      img: "/assets/tote_bag_seventeen.webp",
+      name: "DUFFLE BAG",
+      details: " ",
     },
   ];
 
@@ -120,11 +166,8 @@ const AllProducts = () => {
                     {product.name}
                   </h3>
                   <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
-                    {product.category}
+                    {product.details}
                   </p>
-                </div>
-                <div className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center group-hover:bg-[#0a2e1f] group-hover:border-[#0a2e1f] group-hover:text-white transition-all duration-300 text-[#0a2e1f]">
-                  →
                 </div>
               </div>
             </motion.div>

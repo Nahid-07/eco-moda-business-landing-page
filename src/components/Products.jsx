@@ -9,17 +9,92 @@ const Products = () => {
   const [isPaused, setIsPaused] = useState(false);
   const [modalIndex, setModalIndex] = useState(null);
 
-  const products = [
-    { id: 1, img: "/assets/product1.jpeg", name: "The Eco-Tote 1" },
-    { id: 2, img: "/assets/product2.jpeg", name: "The Eco-Tote 2" },
-    { id: 3, img: "/assets/product3.jpeg", name: "The Eco-Tote 3" },
-    { id: 4, img: "/assets/product4.jpeg", name: "The Eco-Tote 4" },
-    { id: 5, img: "/assets/product5.jpeg", name: "The Eco-Tote 5" },
-    { id: 6, img: "/assets/product6.jpeg", name: "The Eco-Tote 6" },
-    { id: 7, img: "/assets/product7.jpeg", name: "The Eco-Tote 7" },
-    { id: 8, img: "/assets/product8.jpeg", name: "The Eco-Tote 8" },
-    { id: 9, img: "/assets/product9.jpeg", name: "The Eco-Tote 9" },
-    { id: 10, img: "/assets/product10.jpeg", name: "The Eco-Tote 10" },
+ const products = [
+    {
+      id: 1,
+      img: "/assets/tote_bag_one.webp",
+      name: "LUNCH / COOLER BAG​",
+    },
+    {
+      id: 2,
+      img: "/assets/tote_bag_two.webp",
+      name: "DUFFLE BAG",
+    },
+    {
+      id: 3,
+      img: "/assets/tote_bag_three.webp",
+      name: "LUNCH / COOLER BAG​",
+    },
+    {
+      id: 4,
+      img: "/assets/tote_bag_four.webp",
+      name: "Shopper Tote",
+    },
+    {
+      id: 5,
+      img: "/assets/tote_bag_five.webp",
+      name: "The Eco-Tote 5",
+    },
+    {
+      id: 6,
+      img: "/assets/tote_bag_six.webp",
+      name: "The Eco-Tote 6",
+    },
+    {
+      id: 7,
+      img: "/assets/tote_bag_seven.webp",
+      name: "Shopper Tote​",
+    },
+    {
+      id: 8,
+      img: "/assets/tote_bag_eight.webp",
+      name: "DRAWSTRING BAG",
+    },
+    {
+      id: 9,
+      img: "/assets/tote_bag_nine.webp",
+      name: "LUNCH / COOLER BAG​",
+    },
+    {
+      id: 10,
+      img: "/assets/tote_bag_ten.webp",
+      name: "The Eco-Tote",
+    },
+    {
+      id: 11,
+      img: "/assets/tote_bag_eleven.webp",
+      name: "The Eco-Tote",
+    },
+    {
+      id: 12,
+      img: "/assets/tote_bag_twelve.webp",
+      name: "The Eco-Tote",
+    },
+    {
+      id: 13,
+      img: "/assets/tote_bag_thirteen.webp",
+      name: "The Eco-Tote",
+    },
+    {
+      id: 14,
+      img: "/assets/tote_bag_fourteen.webp",
+      name: "Eco Organic Tote",
+    },
+    {
+      id: 15,
+      img: "/assets/tote_bag_sixteen.webp",
+      name: "Eco Organic Tote",
+    },
+    {
+      id: 16,
+      img: "/assets/tote_bag_fifteen.webp",
+      name: "Eco Tote Bag",
+    },
+    {
+      id: 17,
+      img: "/assets/tote_bag_seventeen.webp",
+      name: "DUFFLE BAG",
+    },
   ];
 
   const scroll = (direction) => {

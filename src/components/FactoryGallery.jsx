@@ -8,22 +8,22 @@ const FactoryGallery = () => {
   const galleryItems = [
     {
       title: "Precision Cutting",
-      img: "https://placehold.co/1200x800/e2e8f0/0a2e1f?text=Cutting",
+      img: "/assets/cutting.webp",
       span: "md:col-span-2 md:row-span-2 h-[400px] md:h-auto",
     },
     {
       title: "Master Sewing",
-      img: "https://placehold.co/800x600/e2e8f0/0a2e1f?text=Sewing",
+      img: "/assets/sweeng.webp",
       span: "md:col-span-2 md:row-span-1 h-[300px]",
     },
     {
       title: "Quality Control",
-      img: "https://placehold.co/800x600/e2e8f0/0a2e1f?text=Quality",
+      img: "/assets/quality_check.webp",
       span: "md:col-span-1 md:row-span-1 h-[300px]",
     },
     {
       title: "Finishing",
-      img: "https://placehold.co/800x600/e2e8f0/0a2e1f?text=Finishing",
+      img: "/assets/finishing.webp",
       span: "md:col-span-1 md:row-span-1 h-[300px]",
     },
     {
