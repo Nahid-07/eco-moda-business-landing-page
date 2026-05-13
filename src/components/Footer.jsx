@@ -1,7 +1,38 @@
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import emailjs from "@emailjs/browser";
 
 const Footer = () => {
+  const formRef = useRef();
+  const [status, setStatus] = useState("idle"); // 'idle' | 'loading' | 'success' | 'error'
+
+  const sendEmail = (e) => {
+    e.preventDefault();
+    setStatus("loading");
+
+    // Replace these 3 strings with your actual EmailJS credentials
+    const serviceID = "service_e3920a4";
+    const templateID = "template_okl417c";
+    const publicKey = "MrBGiC4aeT1d5UdDz";
+
+    emailjs.sendForm(serviceID, templateID, formRef.current, publicKey).then(
+      (result) => {
+        setStatus("success");
+        formRef.current.reset(); // Clear the form fields after sending
+
+        // Reset button back to normal after 5 seconds
+        setTimeout(() => setStatus("idle"), 5000);
+      },
+      (error) => {
+        console.error(error.text);
+        setStatus("error");
+
+        setTimeout(() => setStatus("idle"), 5000);
+      },
+    );
+  };
+
   return (
     <footer
       id="contact"
@@ -30,33 +61,74 @@ const Footer = () => {
               your brand's carbon footprint.
             </p>
 
-            {/* Minimalist Contact Form */}
-            <form className="max-w-md space-y-8">
+            {/* Minimalist Contact Form with EmailJS */}
+            <form
+              ref={formRef}
+              onSubmit={sendEmail}
+              className="max-w-md space-y-8"
+            >
               <div className="relative group">
                 <input
                   type="text"
+                  name="user_name"
+                  required
                   placeholder="Your Name"
                   className="w-full bg-transparent border-b border-white/20 px-0 py-4 text-white focus:outline-none focus:border-transparent placeholder-white/40 transition-colors peer"
                 />
                 <div className="absolute bottom-0 left-0 w-0 h-px bg-green-400 transition-all duration-500 peer-focus:w-full"></div>
               </div>
+
               <div className="relative group">
                 <input
                   type="email"
+                  name="user_email"
+                  required
                   placeholder="Work Email"
                   className="w-full bg-transparent border-b border-white/20 px-0 py-4 text-white focus:outline-none focus:border-transparent placeholder-white/40 transition-colors peer"
                 />
                 <div className="absolute bottom-0 left-0 w-0 h-px bg-green-400 transition-all duration-500 peer-focus:w-full"></div>
               </div>
-              <button
-                type="button"
-                className="group flex items-center gap-4 text-white font-bold uppercase tracking-widest text-sm mt-8 hover:text-green-400 transition-colors"
-              >
-                <span>Send Inquiry</span>
-                <span className="bg-white/10 p-3 rounded-full group-hover:bg-green-400/20 group-hover:translate-x-2 transition-all">
-                  <ArrowRight size={18} />
-                </span>
-              </button>
+
+              <div className="relative group">
+                <input
+                  type="text"
+                  name="message"
+                  required
+                  placeholder="Your Message"
+                  className="w-full bg-transparent border-b border-white/20 px-0 py-4 text-white focus:outline-none focus:border-transparent placeholder-white/40 transition-colors peer"
+                />
+                <div className="absolute bottom-0 left-0 w-0 h-px bg-green-400 transition-all duration-500 peer-focus:w-full"></div>
+              </div>
+
+              <div className="flex items-center gap-4 mt-8">
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="group flex items-center gap-4 text-white font-bold uppercase tracking-widest text-sm hover:text-green-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {status === "idle" && <span>Send Inquiry</span>}
+                  {status === "loading" && <span>Sending...</span>}
+                  {status === "success" && (
+                    <span className="text-green-400">Message Sent</span>
+                  )}
+                  {status === "error" && (
+                    <span className="text-red-400">Failed to Send</span>
+                  )}
+
+                  <span className="bg-white/10 p-3 rounded-full group-hover:bg-green-400/20 group-hover:translate-x-2 transition-all">
+                    {status === "idle" && <ArrowRight size={18} />}
+                    {status === "loading" && (
+                      <Loader2 size={18} className="animate-spin" />
+                    )}
+                    {status === "success" && (
+                      <CheckCircle size={18} className="text-green-400" />
+                    )}
+                    {status === "error" && (
+                      <AlertCircle size={18} className="text-red-400" />
+                    )}
+                  </span>
+                </button>
+              </div>
             </form>
           </div>
 
@@ -113,10 +185,10 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
-                    href="tel:+8801811296002​"
+                    href="tel:+8801811296002"
                     className="hover:text-green-400 transition-colors"
                   >
-                    +880 1811296002​
+                    +880 1811296002
                   </a>
                 </li>
               </ul>

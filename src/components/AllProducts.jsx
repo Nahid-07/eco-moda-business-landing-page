@@ -11,39 +11,37 @@ const AllProducts = () => {
       id: 1,
       img: "/assets/tote_bag_one.webp",
       name: "LUNCH / COOLER BAG​",
-      details: " ",
+      details: `Materials :100% recycled twill cotton , 5oz​ Dimensions:18"L x 12"H x 2"W​​`,
     },
     {
       id: 2,
       img: "/assets/tote_bag_two.webp",
       name: "DUFFLE BAG",
-      details: " ",
+      details: `Materials : Canvas, 80% Cotton - Recycled,20% Polyester - Recyled​ Dimensions: 20"L x 10.6"H​`,
     },
     {
       id: 3,
       img: "/assets/tote_bag_three.webp",
       name: "LUNCH / COOLER BAG​",
-      details: " ",
+      details: `Materials :100% recycled Cotton, 9oz Unwashed - Insulated​ Dimensions:14"L x 10"H x 3"W​`,
     },
     {
       id: 4,
-      img: "/assets/tote_bag_four.webp",
-      name: "Shopper Tote",
-      details: `Materials :100% recycled Cotton, 12oz​ Dimensions:13"L x 15"H x 2"W​
-
-​`,
+      img: "/assets/tote_bag_23.webp",
+      name: "DUFFLE BAG",
+      details: `Materials : Canvas, 80% Cotton - Recycled,20% Polyester - Recyled​ Dimensions: 20"L x 10.6"H​​`,
     },
     {
       id: 5,
       img: "/assets/tote_bag_five.webp",
       name: "Shopper Tote",
-      details: " ",
+      details: `Materials : 65% Cotton, 35% Polyester, 12 oz​ Dimensions: 10.7"L x 7"H x 4.6"W​​`,
     },
     {
       id: 6,
       img: "/assets/tote_bag_six.webp",
       name: "Shopper Tote",
-      details: " ",
+      details: `Materials : 65% Cotton, 35% Polyester, 12 oz​ Dimensions: 16.25"L x 12"H x 5.25"W​`,
     },
     {
       id: 7,
@@ -57,13 +55,13 @@ const AllProducts = () => {
       id: 8,
       img: "/assets/tote_bag_eight.webp",
       name: "DRAWSTRING BAG",
-      details: " ",
+      details: `Materials : Canvas, 80% Cotton - Recycled,20% Polyester – Recycled 9 Oz​ Dimensions: 14"L x 17"H​​`,
     },
     {
       id: 9,
       img: "/assets/tote_bag_nine.webp",
       name: "LUNCH / COOLER BAG​",
-      details: " ",
+      details: `Materials :100% recycled Cotton, 9oz Unwashed​ Dimensions: 12"L x 10"H x 3"W​​`,
     },
     {
       id: 10,
@@ -104,7 +102,7 @@ const AllProducts = () => {
     {
       id: 16,
       img: "/assets/tote_bag_fifteen.webp",
-      name: "Eco Tote Bag",
+      name: "TOTE BAG",
       details: `Materials :70% recycled cotton, 30% Recycled Polyester, 12 oz​ Dimensions:14"L x 16"H x 2.36"W`,
     },
     {
@@ -112,6 +110,79 @@ const AllProducts = () => {
       img: "/assets/tote_bag_seventeen.webp",
       name: "DUFFLE BAG",
       details: " ",
+    },
+    {
+      id: 18,
+      img: "/assets/tote_bag_eighteen.webp",
+      name: "TOTE BAG",
+      details: `Materials :70% recycled cotton, 30% Recycled Polyester, 9oz​ Dimensions:14"L x 16"H x 3"W​ N.B : Print 500+ Design Variations​​`,
+    },
+    {
+      id: 19,
+      img: "/assets/tote_bag_nineteen.webp",
+      name: "TOTE BAG",
+      details: `Materials : Canvas, 80% Cotton - Recycled,20% Polyester - Recyled​ Dimensions:15.7"L x 14.5"H x 4"W​
+
+​`,
+    },
+    {
+      id: 20,
+      img: "/assets/tote_bag_twenty.webp",
+      name: "TOTE BAG",
+      details: `Materials :70% recycled cotton, 30% Recycled Polyester, 9oz​ Dimensions:14"L x 16"H x 3"W​ N.B : Print 500+ Design Variations​
+
+​
+
+​`,
+    },
+    {
+      id: 21,
+      img: "/assets/tote_bag_21.webp",
+      name: "TOTE BAG",
+      details: `Materials :70% recycled cotton, 30% Recycled Polyester, 9oz​ Dimensions:14"L x 16"H x 3"W​ N.B : Print 500+ Design Variations​​`,
+    },
+    {
+      id: 22,
+      img: "/assets/tote_bag_22.webp",
+      name: "TOTE BAG",
+      details: `Materials :100% Cotton - Recycled Open End Carded 7 Oz Fabric washed​ Dimensions:15.7"L x 14.5"H x 4"W​
+
+​`,
+    },
+    {
+      id: 23,
+      img: "/assets/tote_bag_four.webp",
+      name: "SHOPPER TOTE",
+      details: `Materials :100% recycled Cotton, 12oz​ Dimensions:13"L x 15"H x 2"W​`,
+    },
+
+    {
+      id: 24,
+      img: "/assets/tote_bag_24.webp",
+      name: "DUFFLE BAG",
+      details: `Materials :  100% Cotton - Organic Ring Spun Combed – 5 oz washed​ Dimensions:15.7"L x 14.5"H x 4"W​​`,
+    },
+    {
+      id: 25,
+      img: "/assets/tote_bag_25.webp",
+      name: "TOTE BAG",
+      details: `Materials :70% recycled cotton, 30% Recycled Polyester, 8oz​ Dimensions:19"L x 16"H x 3"W​ N.B : Print 500+ Design Variations`,
+    },
+    {
+      id: 26,
+      img: "/assets/tote_bag_26.webp",
+      name: "TOTE BAG",
+      details: `Materials :70% recycled cotton, 30% Recycled Polyester, 8oz​ Dimensions:19"L x 16"H x 3"W​ N.B : Print 500+ Design Variations​
+
+​`,
+    },
+    {
+      id: 27,
+      img: "/assets/tote_bag_27.webp",
+      name: "TOTE BAG",
+      details: `Materials :70% recycled cotton, 30% Recycled Polyester, 8oz​ Dimensions:16"L x 16"H x 3"W​ N.B : Print 500+ Design Variations​
+
+​`,
     },
   ];
 
