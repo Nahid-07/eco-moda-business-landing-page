@@ -5,21 +5,21 @@ import emailjs from "@emailjs/browser";
 
 const Footer = () => {
   const formRef = useRef();
-  const [status, setStatus] = useState("idle"); // 'idle' | 'loading' | 'success' | 'error'
+  const [status, setStatus] = useState("idle");
 
   const sendEmail = (e) => {
     e.preventDefault();
     setStatus("loading");
 
     // Replace these 3 strings with your actual EmailJS credentials
-    const serviceID = "service_e3920a4";
-    const templateID = "template_okl417c";
-    const publicKey = "MrBGiC4aeT1d5UdDz";
+    const serviceID = " ";
+    const templateID = " ";
+    const publicKey = " ";
 
     emailjs.sendForm(serviceID, templateID, formRef.current, publicKey).then(
       (result) => {
         setStatus("success");
-        formRef.current.reset(); // Clear the form fields after sending
+        formRef.current.reset();
 
         // Reset button back to normal after 5 seconds
         setTimeout(() => setStatus("idle"), 5000);

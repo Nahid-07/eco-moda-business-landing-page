@@ -27,7 +27,7 @@ const Navbar = () => {
 
   const navLinks = ["Home", "About", "Products", "Factory"];
 
-  // SMART NAVIGATION LOGIC
+  // NAVIGATION LOGIC
   const handleNavClick = (item) => {
     setIsOpen(false);
     const targetId = item.toLowerCase();

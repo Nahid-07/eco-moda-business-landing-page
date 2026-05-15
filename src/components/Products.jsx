@@ -342,7 +342,7 @@ const Products = () => {
               <h3 className="text-[#0a2e1f] text-4xl font-serif mt-8">
                 {products[modalIndex].name}
               </h3>
-              <p className="text-green-700 uppercase tracking-widest text-sm font-bold mt-4 text-center">
+              <p className="text-green-700 uppercase tracking-widest text-sm font-bold mt-4 text-center ">
                 {products[modalIndex].details}
               </p>
               <div className="flex gap-10 mt-8 md:hidden">
