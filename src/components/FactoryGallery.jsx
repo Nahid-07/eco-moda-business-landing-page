@@ -9,7 +9,7 @@ const FactoryGallery = () => {
     {
       title: "Precision Cutting",
       img: "/assets/cutting.webp",
-      span: "md:col-span-2 md:row-span-2 h-[400px] md:h-auto",
+      span: "md:col-span-2 md:row-span-2 h-[400px] md:h-[616px]", 
     },
     {
       title: "Master Sewing",
@@ -28,7 +28,7 @@ const FactoryGallery = () => {
     },
     {
       title: "Happy Workforce",
-      img: "https://placehold.co/1200x600/e2e8f0/0a2e1f?text=Workforce",
+      img: "/assets/happyWorkForce.webp",
       span: "md:col-span-4 md:row-span-1 h-[400px]",
     },
   ];
