@@ -8,7 +8,7 @@ const FactoryGallery = () => {
   const galleryItems = [
     {
       title: "Precision Cutting",
-      img: "/assets/cutting.webp",
+      img: "/assets/cutting.jpeg",
       span: "md:col-span-2 md:row-span-2 h-[400px] md:h-[616px]", 
     },
     {
@@ -78,7 +78,7 @@ const FactoryGallery = () => {
             viewport={{ once: true }}
             className="text-slate-500 text-xl max-w-sm text-right hidden md:block"
           >
-            Take a look inside our 3500 sq. ft.​ compliance-first manufacturing
+            Take a look inside our compliance-first manufacturing
             facility.
           </motion.p>
         </div>

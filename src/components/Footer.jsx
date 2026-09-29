@@ -12,9 +12,9 @@ const Footer = () => {
     setStatus("loading");
 
     // Replace these 3 strings with your actual EmailJS credentials
-    const serviceID = " ";
-    const templateID = " ";
-    const publicKey = " ";
+    const serviceID = "service_dyg1x8f";
+    const templateID = "template_okl417c";
+    const publicKey = "MrBGiC4aeT1d5UdDz";
 
     emailjs.sendForm(serviceID, templateID, formRef.current, publicKey).then(
       (result) => {
