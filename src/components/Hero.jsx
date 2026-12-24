@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const Hero = () => {
   const navigate = useNavigate()
@@ -42,10 +42,6 @@ const Hero = () => {
               <button onClick={() => navigate("/products")} className="bg-[#0a2e1f] text-white px-10 py-4 rounded-full font-medium hover:bg-green-800 transition-all hover:shadow-xl hover:-translate-y-1 text-center">
                 Explore Collection
               </button>
-           
-            {/* <button className="bg-white text-[#0a2e1f] border border-slate-200 px-10 py-4 rounded-full font-medium hover:border-green-700 transition-all text-center">
-              Watch Video
-            </button> */}
           </div>
         </motion.div>
 
@@ -63,19 +59,6 @@ const Hero = () => {
               className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
             />
           </div>
-
-          {/* Floating Stat Card */}
-          {/* <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 1, duration: 0.8 }}
-            className="absolute bottom-10 -left-6 md:-left-12 bg-white/90 backdrop-blur-md p-6 rounded-3xl shadow-xl border border-white/50"
-          >
-            <p className="text-4xl font-serif font-bold text-[#0a2e1f]">150k</p>
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mt-1">
-              Monthly Capacity
-            </p>
-          </motion.div> */}
         </motion.div>
       </div>
     </section>

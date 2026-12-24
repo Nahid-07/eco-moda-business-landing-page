@@ -228,7 +228,7 @@ const Products = () => {
   return (
     <section id="products" className="py-32 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        {/* Editorial Header */}
+        {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-gray-200 pb-10 gap-6">
           <div>
             <h2 className="text-5xl md:text-6xl font-serif text-[#0a2e1f] mb-4">
@@ -296,7 +296,7 @@ const Products = () => {
         </div>
       </div>
 
-      {/* LUXURY MODAL */}
+      {/* MODAL */}
       <AnimatePresence>
         {modalIndex !== null && (
           <motion.div

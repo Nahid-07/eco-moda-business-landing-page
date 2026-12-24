@@ -25,14 +25,12 @@ const Navbar = () => {
     }
   }, [isOpen]);
 
-  // ADDED: "Certifications" to the links array
   const navLinks = ["Home", "About", "Products", "Factory", "Certifications"];
 
   // NAVIGATION LOGIC
   const handleNavClick = (item) => {
     setIsOpen(false);
-    
-    // ADDED: Map "Certifications" to the "compliance" ID, otherwise just use lowercase
+
     const targetId = item === "Certifications" ? "compliance" : item.toLowerCase();
 
     if (location.pathname !== "/") {

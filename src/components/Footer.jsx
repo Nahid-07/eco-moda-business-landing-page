@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import emailjs from "@emailjs/browser";
@@ -11,7 +11,6 @@ const Footer = () => {
     e.preventDefault();
     setStatus("loading");
 
-    // Replace these 3 strings with your actual EmailJS credentials
     const serviceID = "service_dyg1x8f";
     const templateID = "template_okl417c";
     const publicKey = "MrBGiC4aeT1d5UdDz";
@@ -21,7 +20,6 @@ const Footer = () => {
         setStatus("success");
         formRef.current.reset();
 
-        // Reset button back to normal after 5 seconds
         setTimeout(() => setStatus("idle"), 5000);
       },
       (error) => {
@@ -43,7 +41,7 @@ const Footer = () => {
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 mb-32">
-          {/* Left Column: Huge Statement */}
+          {/* Left Column */}
           <div className="lg:col-span-7">
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -61,7 +59,7 @@ const Footer = () => {
               your brand's carbon footprint.
             </p>
 
-            {/* Minimalist Contact Form with EmailJS */}
+            {/* EmailJS */}
             <form
               ref={formRef}
               onSubmit={sendEmail}
@@ -132,7 +130,7 @@ const Footer = () => {
             </form>
           </div>
 
-          {/* Right Column: Office Details */}
+          {/* Right Column Office Details */}
           <div className="lg:col-span-4 lg:col-start-9 flex flex-col justify-end space-y-16">
             <motion.div
               initial={{ opacity: 0, x: 20 }}
